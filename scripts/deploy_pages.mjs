@@ -31,8 +31,10 @@ try {
 }
 let name = "";
 let email = "";
+let proxy = "";
 try { name = git(["config", "user.name"]); } catch {}
 try { email = git(["config", "user.email"]); } catch {}
+try { proxy = git(["config", "--get", "http.proxy"]); } catch {}
 if (!name || !email) {
   name = name || "github-pages";
   email = email || "github-pages@users.noreply.github.com";
@@ -45,6 +47,7 @@ const env = {
   GIT_AUTHOR_EMAIL: email,
   GIT_COMMITTER_NAME: name,
   GIT_COMMITTER_EMAIL: email,
+  ...(proxy ? { HTTP_PROXY: proxy, HTTPS_PROXY: proxy, http_proxy: proxy, https_proxy: proxy } : {}),
 };
 try {
   console.log("Copying dist/ to a clean temporary directory…");
