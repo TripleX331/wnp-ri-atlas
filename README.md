@@ -2,7 +2,7 @@
 
 基于 **NOAA NCEI IBTrACS v04r01** 最佳路径资料构建的交互式数据应用：检索 1980–2025 年西北太平洋热带气旋的快速增强（Rapid Intensification, RI）事件，在本地矢量地图上查看路径与增强位置，并从年份、季节、空间、强度等级与环境背景等角度进行统计与对比。
 
-**在线体验**：[GitHub Pages](https://triplex331.github.io/wnp-ri-atlas/) · **源码仓库**：[TripleX331/wnp-ri-atlas](https://github.com/TripleX331/wnp-ri-atlas)
+**在线体验**：[GitHub Pages](https://triplex331.github.io/wnp-ri-atlas/) · **源码仓库**：[TripleX331/wnp-ri-atlas](https://github.com/TripleX331/wnp-ri-atlas) · **更新记录**：[CHANGELOG.md](CHANGELOG.md)
 
 ![总览页](docs/screenshots/01-overview.png)
 
@@ -178,6 +178,7 @@ pnpm build
 - 本应用作为独立仓库维护：[`TripleX331/wnp-ri-atlas`](https://github.com/TripleX331/wnp-ri-atlas)，与其它项目互不混放。
 - **分支约定**：`main` 保存源码、文档、测试与成品数据；`gh-pages` 仅保存 `dist/` 构建产物，由 GitHub Pages 托管在线版本。
 - **在线地址**：<https://triplex331.github.io/wnp-ri-atlas/>（Vite `base: './'`，可直接在子路径下运行）。
+- **版本发布**：[Releases](https://github.com/TripleX331/wnp-ri-atlas/releases)；`v1.0.0` 起每个版本提供源码归档与可直接部署的 `dist` 静态构建包。
 - **更新发布**：
 
   ```bash
@@ -196,7 +197,7 @@ pnpm build
 
 ## 测试
 
-`pnpm test` 会自动在 5199 端口启动静态服务、以无头 Chrome/Edge 运行 9 组断言并关闭服务：
+`pnpm test` 会自动在 5199 端口启动静态服务、以无头 Chrome/Edge 运行 9 组断言并关闭服务；由于 `dist/` 不入库，**首次运行测试前请先执行 `pnpm build`**：
 
 1. 总览：582 事件 / 582 标记 / 字体加载 / KPI；
 2. 地图：RI 标记悬停、点击选中、打开档案、Esc 关闭；
