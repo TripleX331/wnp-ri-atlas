@@ -1,0 +1,48 @@
+{
+  "name": "wnp-ri-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "西北太平洋台风快速增强事件查询工具",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "preview": "vite preview --host 127.0.0.1 --port 5180",
+    "start": "node scripts/serve.mjs",
+    "test": "node tests/smoke.mjs",
+    "deploy:pages": "node scripts/deploy_pages.mjs"
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "d3-selection": "^3.0.0",
+    "d3-zoom": "^3.0.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.0",
+    "@types/d3-selection": "^3.0.11",
+    "@types/d3-zoom": "^3.0.8",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.49.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TripleX331/wnp-ri-atlas.git"
+  },
+  "homepage": "https://triplex331.github.io/wnp-ri-atlas/",
+  "bugs": {
+    "url": "https://github.com/TripleX331/wnp-ri-atlas/issues"
+  }
+}
